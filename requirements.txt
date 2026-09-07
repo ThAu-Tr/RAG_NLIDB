@@ -13,3 +13,4 @@ tiktoken==0.9.0
 vanna==0.7.9
 #nbformat==5.10.4
 duckdb==1.5.2
+plotly==6.5.1
