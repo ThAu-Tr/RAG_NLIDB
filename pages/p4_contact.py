@@ -17,7 +17,3 @@ with st.container(border=True):
 
     st.markdown("**💻 GitHub**")
     st.markdown("[github.com/ThAu-Tr](https://github.com/ThAu-Tr)")
-
-st.info("""
-Quellcode und weitere projektspezifische Materialien können bei Bedarf über die oben genannten Kontaktkanäle angefragt werden.
-""")

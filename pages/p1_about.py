@@ -91,7 +91,7 @@ def render_portfolio_map(df):
         }
 
         # FIX 2: Use "total_generation_capacity_mw" (exactly as in beispiel1.csv)
-        fig = px.scatter_mapbox(
+        fig = px.scatter_map(
             df_plot,
             lat="latitude",
             lon="longitude",
@@ -124,7 +124,7 @@ def render_portfolio_map(df):
         margin=dict(t=0, l=0, r=0, b=0),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        mapbox_style="carto-positron"
+        map_style="carto-positron"
     )
 
     return fig
@@ -342,25 +342,24 @@ st.set_page_config(layout="centered")
 # --------------------------------------------------
 # Header
 # --------------------------------------------------
-st.title("Interaktiver NLIDB-Prototyp")
+st.title("Natürlichsprachliche Datenbankschnittstelle auf Basis von RAG")
 
 st.caption(
-    "Entwickelt auf Basis der RAG-Architektur – "
-    "im Rahmen einer Masterarbeit."
+    "Konzeption, Implementierung und Evaluation eines Forschungsprototyps im Rahmen einer Masterarbeit."
 )
 
 col1, col2 = st.columns([1.4, 1])
 
 with col1:
     st.markdown("""
-Dieses System ist ein Prototyp für eine **natürlichsprachliche
+Im Rahmen meiner Masterarbeit entwickelte ich einen Prototyp für eine **natürlichsprachliche
 Datenbankschnittstelle (Natural Language Interface to Databases, NLIDB)**.
-Es ermöglicht, relationale Datenbanken mithilfe **natürlicher Sprache**
-zu befragen und zu analysieren – ohne SQL-Kenntnisse vorauszusetzen.
+Ziel der Arbeit war es, relationale Datenbanken mithilfe **natürlicher Sprache**
+zu befragen und zu analysieren, ohne SQL-Kenntnisse vorauszusetzen.
 """)
 
     st.markdown("""
-Der Prototyp basiert auf einer **Retrieval-Augmented-Generation-Architektur (RAG)**,
+Der entwickelte Prototyp basiert auf einer **Retrieval-Augmented-Generation-Architektur (RAG)**,
 bei der ein **kompaktes Sprachmodell (Small Language Model, SLM)** durch anfragerelevante *Datenbankschemata*, *SQL-Beispiele* und *Kontextinformationen* untestützt wird.
 Dies ermöglicht eine präzisere SQL-Generierung sowie die anschließende Datenzusammenfassung und Visualisierung.
 """)
@@ -401,6 +400,14 @@ Im Verlauf der Entwicklung entstanden drei aufeinander aufbauende Systemstufen:
 - **Assistance-System** - Erweitert die Funktionalität um Exploration, Interpretation und Analyse der Daten  
 
 Gemeinsam verdeutlichen diese Stufen, wie sich auf Basis moderner Sprachmodelle schrittweise ein interaktives Analysewerkzeug entwickeln lässt. 
+""")
+
+st.info("""ℹ️ **Hinweis**:   
+Nach Abschluss der Masterarbeit wurde die für den Betrieb des
+Forschungsprototyps erforderliche Cloud-Infrastruktur nicht
+mehr dauerhaft betrieben. Die vorliegende Projektseite
+dokumentiert lediglich die Systemarchitektur, die Evaluationsergebnisse
+sowie ausgewählte Anwendungsbeispiele.
 """)
 
 st.divider()
@@ -649,37 +656,36 @@ Zukünftige Untersuchungen könnten die Systemvalidierung durch **größere Stic
 #---------------------------------------------------
 with st.expander("🗄️ Demonstrationsdatensatz: Renewables-Climate Mart", expanded=True):
     st.markdown("""
-    Zur Demonstration des NLIDBs wurde ein **Data Mart** entwickelt, der die **Stromerzeugung eines erneuerbaren Energieportfolios** modelliert. Das Portfolio basiert auf den im **Geschäftsbericht** eines deutschen **Energieversorgers** ausgewiesenen Tochter- und Beteiligungsgesellschaften sowie zugehörigen Erzeugungsanlagen. Für die öffentliche Präsentation wurden **Unternehmens- und Anlagennamen** unter dem fiktiven Konzernnamen „Electricville“ zusammengeführt, um zu verdeutlichen, dass die dargestellten Erzeugungsmengen auf einem Modell basieren und nicht den tatsächlichen Erzeugungswerten der Anlagen entsprechen. 
+Zur Demonstration des NLIDB wurde ein **Data Mart** entwickelt, der die Stromerzeugung des erneuerbaren Energieportfolios eines deutschen Energieversorgers modelliert.
+Die Datenbasis vereint öffentlich verfügbare Informationen aus drei Quellen:
 
-    Die Datenbasis vereint öffentlich verfügbare Informationen aus drei Quellen:
+- **Marktstammdatenregister (MaStR)** – Anlagenstammdaten, installierte Kapazitäten und Betreiberstrukturen
+- **SMARD** – historische Stromerzeugungsdaten nach Energieträgern und Netzregionen
+- **Open-Meteo** – regionale Wetterdaten und meteorologische Kennzahlen
 
-    - **Marktstammdatenregister (MaStR)** – Stammdaten zu Erzeugungsanlagen, installierter Leistung, Inbetriebnahmedaten und Betreiberstrukturen
-    - **SMARD** – historische Stromerzeugungsdaten der deutschen Übertragungsnetzbetreiber (Transmission System Operators, TSOs) für verschiedene Energieträger und Netzregionen
-    - **Open-Meteo** – regionale Wetterdaten wie Lufttemperatur, Luftdruck, Windgeschwindigkeit und solare Einstrahlung
+Die Daten wurden in einem **dimensionalen Datenmodell** zusammengeführt. Die täglichen Erzeugungsmengen einzelner Anlagen wurden auf Basis historischer Erzeugungsprofile, installierter Kapazitäten und Inbetriebnahmedaten modelliert.
 
-    Die Daten wurden extrahiert, harmonisiert und in einem **relationalen Snowflake-Schema** zusammengeführt. Auf Basis der historischen Stromerzeugung in den jeweiligen TSO-Netzregionen wurde die **tägliche Erzeugungsmengen einzelner Anlagen** in Kombination mit den **installierten Kapazitäten** sowie **Inbetriebnahmedaten** modelliert. Zusätzlich wurden meteorologische Kennzahlen wie **Windleistungsdichte** und **solare Einstrahlung** berechnet, um klimatische Einflussfaktoren analysierbar zu machen.
-    """)
+Für die öffentliche Präsentation wird der fiktive Konzernname „Electricville“ verwendet. Die modellierten Erzeugungsmengen entsprechen nicht den tatsächlichen Erzeugungswerten einzelner Anlagen.
 
-    st.info("""🎯
-    **Kernidee**:  
-    Der Data Mart verknüpft **Konzernstrukturen**, **Anlagenstammdaten**, **historische Erzeugungsprofile** und **Wetterindikatoren** auf Asset-Ebene. Dadurch ermöglicht das System Analysen zur **Asset-Performance**, **Portfolioentwicklung**, **regionalen Erzeugungsverteilung** sowie zum Einfluss von **Wetterbedingungen** auf die Stromproduktion.
+Das Datenmodell und die ETL-Prozesse sind im zugehörigen [GitHub-Repository](https://github.com/ThAu-Tr/renewables-climate-mart) dokumentiert.
     """)
 
     st.divider()
     
     st.markdown("""
-    #### Anwendungsbeispiele  
-    Im Folgenden werden exemplarische Einsatzszenarien des NLIDB vorgestellt. Für jeden Anwendungsfall werden Anfrage, Konfiguration und Ergebnis dokumentiert, sodass die Analysen nachvollzogen und bei Bedarf reproduziert werden können. Die Beispiele umfassen sowohl **einstufige** als auch **mehrstufige Analysen**.
-    """)
-    st.info("""
-    ℹ️ **Hinweis**:  
-    Die Beispiele wurden mehrfach validiert und entsprechen den Antworten in den meisten Fällen. Aufgrund der **nichtdeterministischen** Natur von Sprachmodellen können einzelne Antworten allerdings von den dargestellten Ergebnissen abweichen.
-    """)
+#### Anwendungsbeispiele
+
+Die folgenden Beispiele dokumentieren ausgewählte
+einstufige und mehrstufige Analysen, die mit dem
+NLIDB durchgeführt wurden. Die zugehörigen SQL-Abfragen,
+Ergebnisdaten und Visualisierungskonfigurationen sind
+in den jeweiligen Detailansichten hinterlegt.
+""")
 
     tab1, tab2 = st.tabs(["Einstufige Analyse", "Mehrstufige Analyse"])
 
     with tab1:
-        st.markdown("#### **Überblick: Generierungskapazitäten & Standorte**")
+        st.markdown("#### **Überblick: Erzeugungskapazitäten & Standorte**")
         st.markdown("**Fokus:** Geografische Analyse der installierten Kapazitäten und Standortverteilung nach Energieträgern und Betreibern.")
         
         # Der Prompt als zentrales Element
@@ -700,7 +706,7 @@ with st.expander("🗄️ Demonstrationsdatensatz: Renewables-Climate Mart", exp
 
         fig = render_portfolio_map(example1_df)
         st.plotly_chart(fig, key=id(fig))
-        st.caption("Hinweis: Für eine bessere Betrachtung lässt sich das Diagramm durch die rechte Oberleiste rein- & rauszoomen sowie im Vollbild öffnen.")
+                
         st.markdown("""
                     <div style="background-color: #FFFFE0; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
                     💡 <b>Insight:</b><br>  
@@ -770,14 +776,14 @@ ORDER BY
                 
                 
     with tab2:
-        st.markdown("#### **Deep Dive: Ursachenanalyse des Erzeugungswachstums**")
-        st.markdown("**Ziel:** Analyse der **Ursachen für Veränderungen** der Stromerzeugung erneuerbarer Energieträger zwischen **2024 und 2025**. Die Untersuchung erfolgt schrittweise von der Identifikation von **Wachstumsmustern** über die Analyse möglicher **Einflussfaktoren** bis hin zur **quantitativen Bewertung** ihrer Zusammenhänge.")
+        st.markdown("#### **Deep Dive: Erzeugungsentwicklung und mögliche Einflussfaktoren**")
+        st.markdown("**Ziel:** Analyse der Veränderungen der Stromerzeugung erneuerbarer Energieträger zwischen **2024 und 2025**. Die Untersuchung erfolgt schrittweise von der Identifikation von **Wachstumsmustern** über die Betrachtung möglicher **Einflussfaktoren** bis zur quantitativen Bewertung statistischer Zusammenhänge.")
         st.divider()
 
         # --- HAUPT-TABS (Option 2: Strukturiert nach Frage) ---
         step1_tab, step2_tab, step3_tab = st.tabs([ 
-            "Schritt 1: Growth-Comparision", 
-            "Schritt 2: Cause-Identification", 
+            "Schritt 1: Growth Comparision", 
+            "Schritt 2: Factor Analysis", 
             "Schritt 3: Correlation Coefficient"
         ])
         
@@ -918,7 +924,7 @@ ORDER BY
         # SCHRITT 2: WIND DIAGNOSTIC
         # ==========================================
         with step2_tab:
-            st.markdown("**Fokus:** Untersuchung, ob die beobachteten Veränderungen bei Windenergie primär durch Kapazitätsausbau oder durch veränderte Wetterbedingungen erklärt werden können.")
+            st.markdown("**Fokus:** Untersuchung der Zusammenhänge zwischen der Erzeugungsentwicklung bei Windenergie, Veränderungen der installierten Kapazität und regionalen Wetterbedingungen.")
 
             st.markdown("""
             <div style="background-color: #f0f2f6; padding: 15px; border-left: 5px solid #007bff; border-radius: 5px; margin-bottom: 20px;">
@@ -1060,7 +1066,7 @@ ORDER BY month;
         # SCHRITT 3: SOLAR IMPACT
         # ==========================================
         with step3_tab:
-            st.markdown("**Fokus:** Quantifizierung der Zusammenhänge zwischen Erzeugungswachstum, Kapazitätsänderungen und Wetterindikatoren zur Bewertung möglicher Einflussfaktoren.")
+            st.markdown("**Fokus:** Quantifizierung der statistischen Zusammenhänge zwischen Erzeugungswachstum, Kapazitätsänderungen und Wetterindikatoren innerhalb des modellierten Datensatzes.")
 
             st.markdown("""
             <div style="background-color: #f0f2f6; padding: 15px; border-left: 5px solid #007bff; border-radius: 5px; margin-bottom: 20px;">
@@ -1084,10 +1090,16 @@ ORDER BY month;
 
             st.markdown(f"""
                 <div style="background-color: #FFFFE0; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
-                    <b>💡 Insight:</b><br>
-                        Die <b>Windenergieerzeugung</b> wird primär durch die <b>Windleistungsdichte</b> beeinflusst. Bei der <b>Solarenergie</b> tragen sowohl <b>Kapazitätsausbau</b> als auch <b>solare Einstrahlung</b> zum Erzeugungswachstum bei, wobei der Zusammenhang mit dem Kapazitätsausbau etwas stärker ausfällt.
+                        <b>💡 Insight:</b><br>
+                        Innerhalb des modellierten Datensatzes weist die Erzeugungsentwicklung bei <b>Windenergie</b> einen stärkeren statistischen Zusammenhang mit der Windleistungsdichte als mit dem Kapazitätsausbau auf. Bei der <b>Solarenergie</b> zeigen beide Faktoren einen statistischen Zusammenhang mit der Erzeugungsentwicklung, wobei dieser beim Kapazitätsausbau etwas stärker ausfällt.
                 </div>
                 """, unsafe_allow_html=True)
+
+            st.caption("""
+Die Ergebnisse beziehen sich auf modellierte Erzeugungsdaten.
+Aus den berechneten Korrelationen lassen sich keine kausalen
+Zusammenhänge ableiten.
+""")
 
             with st.expander("📝 Details & Implementation"):
                 t_sqla, t_sqlb = st.tabs(["SQL Code 3a", "SQL Code 3b"])

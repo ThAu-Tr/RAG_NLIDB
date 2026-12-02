@@ -1,12 +1,18 @@
 # RAG-NLIDB
 
-A Retrieval-Augmented Generation (RAG) based **Natural Language Interface to Databases (NLIDB)** for querying relational databases using natural language.
+Design, implementation and evaluation of a Retrieval-Augmented Generation (RAG) based Natural Language Interface to Databases (NLIDB), developed as part of my master's thesis.
 
-🌐 **Live Demo:** https://rag-nlidb.streamlit.app/
+The research prototype explores how relational databases can be queried and analysed using natural language, combining SQL generation, conversational context and interactive analytical assistance.
 
-## 📷 Application Overview
+Following the completion of the research project, the cloud infrastructure required to operate the prototype is no longer maintained. The accompanying project presentation documents the system architecture, functionality, evaluation results and selected analytical examples.
 
-The application enables users to query relational databases using natural language instead of SQL. Questions are translated into executable SQL statements and the results are presented together with explanations and interactive visualizations.
+**[Master's Thesis – Project Presentation](https://rag-nlidb.streamlit.app/)**
+
+## Application Overview
+
+The developed prototype enabled users to query relational databases using natural language instead of SQL. Questions were translated into executable SQL statements, with results presented alongside explanations and interactive visualizations.
+
+The following screenshot illustrates the interface of the research prototype.
 
 ![Application Screenshot](assets/application_overview.png)
 
@@ -26,17 +32,11 @@ The pipeline combines:
 
 ## Demonstration Dataset
 
-The public demonstration uses the **Renewables-Climate Mart**, a synthetic analytical data mart modelling the renewable generation portfolio of a fictional German energy company ("Electricville").
+To demonstrate the analytical capabilities of the NLIDB, the Renewables-Climate Mart was developed. It models the renewable energy generation portfolio of a German energy provider, combining generation asset data, historical electricity generation profiles and regional weather observations.
 
-The dataset is built from publicly available data provided by:
+The data mart is documented in a separate repository, including its dimensional data model, ETL pipeline, modelling assumptions and selected analytical examples.
 
-- German Market Master Data Register (MaStR)
-- SMARD
-- Open-Meteo
-
-The complete data mart is maintained as a separate repository.
-
-🔗 **Related Repository:** [Renewables-Climate Mart](https://github.com/ThAu-Tr/renewables-climate-mart)
+**Related Repository:** [Renewables-Climate Mart](https://github.com/ThAu-Tr/renewables-climate-mart)
 
 ## 📷 Example Analysis
 
@@ -54,33 +54,24 @@ The query aggregates installed generation capacity from the asset dimension and 
 
 ```text
 .
-├── .streamlit/             Streamlit configuration
 ├── assets/                 Images and demonstration assets
 ├── database/               DuckDB database and metadata
 ├── ER-Diagram/             Interactive ER diagrams
 ├── pages/                  Streamlit application pages
-├── scripts/                RAG pipeline and application logic
 ├── p0_streamlit_app.py     Application entry point
 ├── requirements.txt
 └── packages.txt
 ```
 
-## Deployment
+## Project Presentation
 
-This repository primarily serves as the source code for the public Streamlit demonstration.
+The current repository maintains the Streamlit-based presentation of the completed research project. It includes the system documentation, evaluation results and interactive analytical examples without requiring the original RAG infrastructure.
 
-Running the application locally requires:
-
-- OpenAI API key
-- Qdrant API key
-- Qdrant instance containing the retrieval collections
-- Demonstration database
-- Required configuration files
-
-After configuring the required resources:
+To run the project presentation locally:
 
 ```bash
 pip install -r requirements.txt
-
 streamlit run p0_streamlit_app.py
 ```
+
+The original interactive NLIDB application is no longer publicly operated.
