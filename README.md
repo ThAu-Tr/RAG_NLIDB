@@ -59,8 +59,7 @@ The query aggregates installed generation capacity from the asset dimension and 
 ├── ER-Diagram/             Interactive ER diagrams
 ├── pages/                  Streamlit application pages
 ├── p0_streamlit_app.py     Application entry point
-├── requirements.txt
-└── packages.txt
+└── requirements.txt
 ```
 
 ## Project Presentation
