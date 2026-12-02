@@ -360,7 +360,7 @@ zu befragen und zu analysieren, ohne SQL-Kenntnisse vorauszusetzen.
 
     st.markdown("""
 Der entwickelte Prototyp basiert auf einer **Retrieval-Augmented-Generation-Architektur (RAG)**,
-bei der ein **kompaktes Sprachmodell (Small Language Model, SLM)** durch anfragerelevante *Datenbankschemata*, *SQL-Beispiele* und *Kontextinformationen* untestützt wird.
+bei der ein **kompaktes Sprachmodell (Small Language Model, SLM)** durch anfragerelevante *Datenbankschemata*, *SQL-Beispiele* und *Kontextinformationen* unterstützt wird.
 Dies ermöglicht eine präzisere SQL-Generierung sowie die anschließende Datenzusammenfassung und Visualisierung.
 """)
 
@@ -403,9 +403,10 @@ Gemeinsam verdeutlichen diese Stufen, wie sich auf Basis moderner Sprachmodelle 
 """)
 
 st.info("""ℹ️ **Hinweis**:   
-Nach Abschluss der Masterarbeit wurde die für den Betrieb des
+Nach Abschluss der Masterarbeit wird die für den Betrieb des
 Forschungsprototyps erforderliche Cloud-Infrastruktur nicht
-mehr dauerhaft betrieben. Die vorliegende Projektseite
+mehr dauerhaft betrieben. Die interaktive Anwendung steht
+daher nicht mehr zur Verfügung. Die vorliegende Projektseite
 dokumentiert lediglich die Systemarchitektur, die Evaluationsergebnisse
 sowie ausgewählte Anwendungsbeispiele.
 """)
@@ -751,7 +752,7 @@ ORDER BY
                     st.code(sql_query_string, language="sql",wrap_lines=True)
             
                 with t_data:
-                    st.caption("Folgende Tabelle wurde vom NLIDB aus dem Electricity-Climate Mart extrahiert.")
+                    st.caption("Folgende Tabelle wurde vom NLIDB aus dem Renewables-Climate Mart extrahiert.")
                     st.dataframe(example1_df, use_container_width=True)
 
                 with t_conf:
@@ -782,7 +783,7 @@ ORDER BY
 
         # --- HAUPT-TABS (Option 2: Strukturiert nach Frage) ---
         step1_tab, step2_tab, step3_tab = st.tabs([ 
-            "Schritt 1: Growth Comparision", 
+            "Schritt 1: Growth Comparison", 
             "Schritt 2: Factor Analysis", 
             "Schritt 3: Correlation Coefficient"
         ])
@@ -941,7 +942,7 @@ ORDER BY
             st.markdown(f"""
                 <div style="background-color: #FFFFE0; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
                     <b>💡 Insight:</b><br>
-                        <b>Kapazitätsänderungen</b> verlaufen vergleichsweise konstant, während die <b>Windleistungsdichte</b> starke Schwankungen aufweist. Die Entwicklung der <b>Windenergieerzeugung</b> scheint daher stärker durch Wetterbedingungen als durch den Ausbau installierter Leistung beeinflusst zu werden.
+                        <b>Kapazitätsänderungen</b> verlaufen vergleichsweise konstant, während die <b>Windleistungsdichte</b> starke Schwankungen aufweist. Die Erzeugungsentwicklung zeigt visuell stärkere Übereinstimmungen mit den Veränderungen der Wetterbedingungen als mit dem Ausbau installierter Leistung.
                 </div>
                 """, unsafe_allow_html=True)
 
