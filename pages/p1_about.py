@@ -817,7 +817,7 @@ ORDER BY
             with st.expander("📝 Details & Implementation"):
                 t_sql, t_data, t_conf = st.tabs(["SQL Code", "Data", "Visualizer Config"])
                 with t_sql:
-                    st.code("""-- SQL 1: Growth-Comparision
+                    st.code("""-- SQL 1: Growth-Comparison
 WITH monthly_source AS (
     SELECT
         d.month AS month,
