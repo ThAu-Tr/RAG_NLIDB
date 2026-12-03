@@ -11,10 +11,10 @@ def render_minimal_energy_mix(df):
     Perfect for embedding in small Streamlit cards or sidebars.
     """
     color_map = {
-        "Wind": "light-purple",
-        "Biomass": "green",
-        "Solar": "orange",
-        "Hydro": "red",
+        "Wind": "#9C90BD",
+        "Biomass": "#2E7D32",
+        "Solar": "#D97706",
+        "Hydro": "#C62828",
     }
     
     if df.empty:
@@ -23,7 +23,7 @@ def render_minimal_energy_mix(df):
 
     if len(df) == 1:
         source = df["energy_source"].iloc[0]
-        source_color = color_map.get(source, "black") # Default to black if not found
+        source_color = color_map.get(source, "#292D2B") # Default to black if not found
         
         fig = go.Figure(
             go.Indicator(
@@ -84,9 +84,9 @@ def render_portfolio_map(df):
     # Map View (Multiple Rows)
     else:
         color_map = {
-            "Wind": "#B39DDB",
+            "Wind": "#9C90BD",
             "Biomass": "#2E7D32",
-            "Solar": "#FB8C00",
+            "Solar": "#D97706",
             "Hydro": "#C62828",
         }
 
@@ -155,11 +155,11 @@ def create_energy_source_breakdown_plot(df: pd.DataFrame):
     # CASE 2: Multi-row (Breakdown Plot)
     else:
         colors = {
-            "Wind": "plum",
-            "Biomass": "green",
-            "Solar": "orange",
-            "Hydro": "red",
-            "Total Renewables": "black",
+            "Wind": "#9C90BD",
+            "Biomass": "#2E7D32",
+            "Solar": "#D97706",
+            "Hydro": "#C62828",
+            "Total Renewables": "#292D2B",
         }
         
         # List of sources to iterate over for bars
@@ -324,7 +324,6 @@ def create_monthly_metrics_plot(df: pd.DataFrame) -> go.Figure:
         fig.update_layout(
             title="Monthly Results",
             height=900,
-            width=1000,
             showlegend=False,
             template="plotly_white",  # Keeps it modern and matched to your style
             hovermode="x unified",
@@ -338,10 +337,11 @@ def create_monthly_metrics_plot(df: pd.DataFrame) -> go.Figure:
 
     return fig
 
-st.set_page_config(layout="centered")
+
 # --------------------------------------------------
 # Header
 # --------------------------------------------------
+st.markdown('<div class="portfolio-kicker">Masterarbeit · Research Project</div>', unsafe_allow_html=True)
 st.title("Natürlichsprachliche Datenbankschnittstelle auf Basis von RAG")
 
 st.caption(
@@ -365,32 +365,13 @@ Dies ermöglicht eine präzisere SQL-Generierung sowie die anschließende Datenz
 """)
 
 with col2:
-    # 3. THE CSS WRAPPER HACK
-    st.markdown("""
-    <div style="
-        background-color:#e8f2ff;
-        padding:20px;
-        border-radius:10px;
-        border:1px solid #cfe3ff;
-        height: 330px;         /* Make box tall enough to hold the chart */
-        margin-bottom: -220px; /* Pull the chart UP into the blue box */
-        position: relative;
-        z-index: 0;
-    ">
-    <b>❓ Beispielanfrage:</b><br>
-    „Provide a breakdown of the renewable energy mix for 2025 with a donut chart.“
-    </div>
-    """, unsafe_allow_html=True)
-    
-    df_step0 = pd.read_csv("assets/df_step0.csv", index_col=0)
-    
-    # 4. RENDER CHART
-# 1. Get the figure from the function
-    fig = render_minimal_energy_mix(df_step0)
-    
-    # 2. Only plot if a figure was actually returned
-    if fig:
-        st.plotly_chart(fig, use_container_width=True, theme=None, key="mix_chart")
+    with st.container(border=True, key="portfolio_example"):
+        st.markdown("**Beispielanfrage**")
+        st.markdown("„Provide a breakdown of the renewable energy mix for 2025 with a donut chart.“")
+        df_step0 = pd.read_csv("assets/df_step0.csv", index_col=0)
+        fig = render_minimal_energy_mix(df_step0)
+        if fig:
+            st.plotly_chart(fig, use_container_width=True, theme=None, key="mix_chart")
 
 st.markdown(
 """
@@ -416,7 +397,7 @@ st.divider()
 # --------------------------------------------------
 # Vision & Strategischer Mehrwert
 # --------------------------------------------------
-with st.expander("💡 Vision"):
+with st.expander("Vision"):
     st.markdown("""    
 Klassische Reporting-Strukturen stoßen zunehmend an ihre Grenzen: Fachabteilungen benötigen häufig **spontane Ad-hoc-Analysen**, verfügen jedoch meist nur über **vordefinierte Dashboards**. Viele Fragen bleiben dadurch zunächst unbeantwortet oder erfordern zusätzlichen Abstimmungsaufwand, bevor sie in bestehende Reports integriert werden.      
                 
@@ -434,7 +415,7 @@ Das System ersetzt keine Dashboards oder Reports. Es ergänzt sie um eine **flex
 # --------------------------------------------------
 # System Overview
 # --------------------------------------------------
-with st.expander("🧩 Systemüberblick"):
+with st.expander("Systemüberblick"):
     st.markdown("""
 Der Prototyp basiert auf einer modularen **RAG-Architektur** mit **dialogischer Erweiterung** sowie **interaktiven Funktionen**.
 
@@ -455,7 +436,7 @@ Der Prototyp basiert auf einer modularen **RAG-Architektur** mit **dialogischer 
                 (serverlose analytische Datenbank zur Ausführung generierter SQL-Abfragen sowie zur Unterstützung erweiterter Analysefunktionen wie Aggregationen, Window-Analysen und Korrelationen) 
 """)
 
-with st.expander("⚙️ Funktionsweise"):
+with st.expander("Funktionsweise"):
     st.markdown("""                
 Das System wurde in drei Entwicklungsstufen konzipiert, die jeweils unterschiedliche Aspekte von NLIDB-Interaktion adressieren: **Generierung, Kontextualisierung und Unterstützung**. 
                 """)
@@ -508,7 +489,7 @@ Das System wurde in drei Entwicklungsstufen konzipiert, die jeweils unterschiedl
 # --------------------------------------------------
 # Case Study
 # --------------------------------------------------
-with st.expander("📊 Evaluation & Fallstudie"):
+with st.expander("Evaluation & Fallstudie"):
     st.markdown("""
 Zur Überprüfung der **technischen Leistungsfähigkeit** und **praktischen Wirksamkeit** wurde das System sowohl benchmarkbasiert als auch in einem realitätsnahen Anwendungsszenario evaluiert.
 """)
@@ -563,7 +544,7 @@ Zur Überprüfung der **technischen Leistungsfähigkeit** und **praktischen Wirk
 # --------------------------------------------------
 # Roadmap & Enterprise-Readiness
 # --------------------------------------------------
-with st.expander("🚀 Weiterentwicklungsperspektiven"):
+with st.expander("Weiterentwicklungsperspektiven"):
     st.markdown("""
     Der aktuelle Prototyp verdeutlicht bereits das Potenzial natürlichsprachlicher Datenanalyse. Für einen **produktiven Einsatz** im Unternehmenskontext bestehen jedoch **noch mehrere Limitationen**, die durch **gezielte Weiterentwicklungen** adressiert werden können.""")
 
@@ -655,7 +636,7 @@ Zukünftige Untersuchungen könnten die Systemvalidierung durch **größere Stic
 #---------------------------------------------------
 # Electricity & Climate Mart
 #---------------------------------------------------
-with st.expander("🗄️ Demonstrationsdatensatz: Renewables-Climate Mart", expanded=True):
+with st.expander("Demonstrationsdatensatz: Renewables-Climate Mart", expanded=True):
     st.markdown("""
 Zur Demonstration des NLIDB wurde ein **Data Mart** entwickelt, der die Stromerzeugung des erneuerbaren Energieportfolios eines deutschen Energieversorgers modelliert.
 Die Datenbasis vereint öffentlich verfügbare Informationen aus drei Quellen:
@@ -691,8 +672,8 @@ in den jeweiligen Detailansichten hinterlegt.
         
         # Der Prompt als zentrales Element
         st.markdown(f"""
-    <div style="background-color: #f0f2f6; padding: 15px; border-left: 5px solid #007bff; border-radius: 5px; margin-bottom: 20px;">
-        <b style="color: #555; font-size: 0.9rem;">🗨️ Anfrage:</b><br>
+    <div class="portfolio-prompt">
+        <b >Anfrage:</b><br>
         <i style="font-size: 1.0rem;">Map the generation capacity across Germany. Summarize the portfolio by energy source, operator and city. Ensure TSO regions, GPS coordinates and asset_counts are included for regional clustering.</i>
     </div>
     """, unsafe_allow_html=True)
@@ -709,13 +690,13 @@ in den jeweiligen Detailansichten hinterlegt.
         st.plotly_chart(fig, key=id(fig))
                 
         st.markdown("""
-                    <div style="background-color: #FFFFE0; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
-                    💡 <b>Insight:</b><br>  
+                    <div class="portfolio-insight">
+                    <b>Insight:</b><br>  
                     Die <b>Erzeugungsanlagen</b> des Electricville-Konzerns bilden <b>klare regionale Cluster</b> innerhalb Deutschlands. Insbesondere die größten <b>installierten Kapazitäten</b> entfallen auf <b>Windkraftanlagen in Norddeutschland</b>, während <b>Biomasse- und Solaranlagen</b> das Portfolio durch eine breitere geografische Verteilung ergänzen.
         </div>
         """, unsafe_allow_html=True)
       
-        with st.expander("📝 Details & Implementation"):
+        with st.expander("Details & Implementation"):
                 t_sql, t_data, t_conf = st.tabs(["SQL Code", "Data", "Visualizer Config"])
                 with t_sql:
                     sql_query_string = """
@@ -796,8 +777,8 @@ ORDER BY
             st.markdown("**Fokus:** Vergleich der Erzeugungsentwicklung erneuerbarer Energieträger zwischen 2024 und 2025, um Unterschiede in absolutem und relativem Wachstum zu identifizieren.")
 
             st.markdown("""
-            <div style="background-color: #f0f2f6; padding: 15px; border-left: 5px solid #007bff; border-radius: 5px; margin-bottom: 20px;">
-                <b style="color: #555; font-size: 0.9rem;">🗨️ Anfrage 1:</b><br>
+            <div class="portfolio-prompt">
+                <b >Anfrage 1:</b><br>
                 <i>Compare the monthly renewable energy generation between the years 2024 and 2025 on individual energy source level. Display the progress for both years and calculate the year-over-year growth in both absolute (MWh) and percentage terms. Add a 'Total Renewables' summary row as a baseline comparison.</i>
             </div>
             """, unsafe_allow_html=True)
@@ -808,13 +789,13 @@ ORDER BY
             st.plotly_chart(fig3, key=id(fig3))
 
             st.markdown(f"""
-                <div style="background-color: #FFFFE0; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
-                    <b>💡 Insight:</b><br>
+                <div class="portfolio-insight">
+                    <b>Insight:</b><br>
                     <b>Windenergie</b> prägt die Gesamtentwicklung und weist zugleich die höchste Volatilität auf, <b>Biomasse</b> liefert stabile Beiträge und <b>Solarenergie</b> erzielt die stärksten prozentualen Wachstumsraten.
                                         </div>
                 """, unsafe_allow_html=True)
 
-            with st.expander("📝 Details & Implementation"):
+            with st.expander("Details & Implementation"):
                 t_sql, t_data, t_conf = st.tabs(["SQL Code", "Data", "Visualizer Config"])
                 with t_sql:
                     st.code("""-- SQL 1: Growth-Comparison
@@ -928,8 +909,8 @@ ORDER BY
             st.markdown("**Fokus:** Untersuchung der Zusammenhänge zwischen der Erzeugungsentwicklung bei Windenergie, Veränderungen der installierten Kapazität und regionalen Wetterbedingungen.")
 
             st.markdown("""
-            <div style="background-color: #f0f2f6; padding: 15px; border-left: 5px solid #007bff; border-radius: 5px; margin-bottom: 20px;">
-                <b style="color: #555; font-size: 0.9rem;">🗨️ Anfrage 2:</b><br>
+            <div class="portfolio-prompt">
+                <b >Anfrage 2:</b><br>
                 <i>Analyze the factors that may explain changes in monthly wind energy generation between the years 2024 and 2025. Report generation for both years and the year-over-year difference in MWh, together with the corresponding differences in total installed wind asset capacity (MW) and average wind power density for areas with wind assets.</i>
             </div>
             """, unsafe_allow_html=True)
@@ -940,13 +921,13 @@ ORDER BY
             st.plotly_chart(fig4, key=id(fig4))
 
             st.markdown(f"""
-                <div style="background-color: #FFFFE0; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
-                    <b>💡 Insight:</b><br>
+                <div class="portfolio-insight">
+                    <b>Insight:</b><br>
                         <b>Kapazitätsänderungen</b> verlaufen vergleichsweise konstant, während die <b>Windleistungsdichte</b> starke Schwankungen aufweist. Die Erzeugungsentwicklung zeigt visuell stärkere Übereinstimmungen mit den Veränderungen der Wetterbedingungen als mit dem Ausbau installierter Leistung.
                 </div>
                 """, unsafe_allow_html=True)
 
-            with st.expander("📝 Details & Implementation"):
+            with st.expander("Details & Implementation"):
                 t_sql, t_data, t_conf = st.tabs(["SQL Code", "Data", "Visualizer Config"])
                 with t_sql:
                     st.code("""-- SQL 2: Cause-Identification
@@ -1070,8 +1051,8 @@ ORDER BY month;
             st.markdown("**Fokus:** Quantifizierung der statistischen Zusammenhänge zwischen Erzeugungswachstum, Kapazitätsänderungen und Wetterindikatoren innerhalb des modellierten Datensatzes.")
 
             st.markdown("""
-            <div style="background-color: #f0f2f6; padding: 15px; border-left: 5px solid #007bff; border-radius: 5px; margin-bottom: 20px;">
-                <b style="color: #555; font-size: 0.9rem;">🗨️ Anfrage 3a:</b><br>
+            <div class="portfolio-prompt">
+                <b >Anfrage 3a:</b><br>
                 <i>Save the last analysis as a CTE and calculate the total correlation between growth (MWh) and a) difference in installed capacity (MW) as well as b) difference in wind_power_density. Compare these to identify if a drop in growth was caused by a drop in capacity or wind_power_density.</i>
             </div>
             """, unsafe_allow_html=True)
@@ -1080,8 +1061,8 @@ ORDER BY month;
             st.dataframe(example5a_df, hide_index=True)
 
             st.markdown("""
-            <div style="background-color: #f0f2f6; padding: 15px; border-left: 5px solid #007bff; border-radius: 5px; margin-bottom: 20px;">
-                <b style="color: #555; font-size: 0.9rem;">🗨️ Anfrage 3b:</b><br>
+            <div class="portfolio-prompt">
+                <b >Anfrage 3b:</b><br>
                 <i>Repeat the same correlation calculation for solar energy. Use total solar_irradiation instead of average wind_power_density.</i>
             </div>
             """, unsafe_allow_html=True)
@@ -1090,8 +1071,8 @@ ORDER BY month;
             st.dataframe(example5b_df, hide_index=True)
 
             st.markdown(f"""
-                <div style="background-color: #FFFFE0; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
-                        <b>💡 Insight:</b><br>
+                <div class="portfolio-insight">
+                        <b>Insight:</b><br>
                         Innerhalb des modellierten Datensatzes weist die Erzeugungsentwicklung bei <b>Windenergie</b> einen stärkeren statistischen Zusammenhang mit der Windleistungsdichte als mit dem Kapazitätsausbau auf. Bei der <b>Solarenergie</b> zeigen beide Faktoren einen statistischen Zusammenhang mit der Erzeugungsentwicklung, wobei dieser beim Kapazitätsausbau etwas stärker ausfällt.
                 </div>
                 """, unsafe_allow_html=True)
@@ -1102,7 +1083,7 @@ Aus den berechneten Korrelationen lassen sich keine kausalen
 Zusammenhänge ableiten.
 """)
 
-            with st.expander("📝 Details & Implementation"):
+            with st.expander("Details & Implementation"):
                 t_sqla, t_sqlb = st.tabs(["SQL Code 3a", "SQL Code 3b"])
                 with t_sqla:
                     st.code("""-- SQL 3a: Correlation Wind
