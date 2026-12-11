@@ -544,7 +544,7 @@ The system was designed in three development stages, each addressing different a
 #### **Query-System**
 *Modulare, strukturorientierte Text-to-SQL-Pipeline*
 
-1. Die natürlichsprachliche Anfrage wird interpretiert und mittels einer auf GPT-4o mini ausgerichteten Prompt-Strategie in eine **vorläufige SQL-Abfrage** überführt.
+1. Die natürlichsprachliche Anfrage wird interpretiert und mittels einer auf GPT-5.4 mini / GPT-4o mini ausgerichteten Prompt-Strategie in eine **vorläufige SQL-Abfrage** überführt.
 2. Aus dieser wird ein **SQL-Skelett** extrahiert, um **Question-SQL-Beispiele** zunächst semantisch zu selektieren und anschließend strukturbasiert zu reranken.
 3. **Tabellenreferenzen** der vorläufigen SQL-Abfrage werden extrahiert, um das dem SLM zu übergebende Schema dynamisch zu reduzieren.
 4. Auf Basis der ausgewählten Beispiele und des reduzierten Schemas wird eine **finale SQL-Abfrage** generiert, ausgeführt und bei Fehlern datenbankgestützt reaktiv revidiert.
@@ -553,7 +553,7 @@ The system was designed in three development stages, each addressing different a
 #### **Query System**
 *Modular, structure-oriented Text-to-SQL pipeline*
 
-1. The natural language query is interpreted and transformed into a **preliminary SQL query** using a prompting strategy tailored to GPT-4o mini.
+1. The natural language query is interpreted and transformed into a **preliminary SQL query** using a prompting strategy tailored to GPT-5.4 mini / GPT-4o mini.
 2. An **SQL skeleton** is extracted from this query to initially retrieve **Question-SQL examples** based on semantic similarity and subsequently rerank them based on structural similarity.
 3. **Table references** are extracted from the preliminary SQL query to dynamically reduce the database schema provided to the SLM.
 4. Based on the selected examples and the reduced schema, a **final SQL query** is generated, executed and reactively revised using database feedback if errors occur.
@@ -855,14 +855,14 @@ SQL generation is based on table and column structures but does not explicitly c
     st.markdown(tr(
 """
 **Limitation:**  
-Die aktuelle Implementierung basiert auf **GPT-4o mini**, einem vergleichsweise kompakten und kosteneffizienten Sprachmodell. Bei komplexeren Datenbankschemata oder anspruchsvolleren SQL-Strukturen kann die Generierung dadurch teilweise an Stabilität verlieren.
+Die aktuelle Implementierung basiert auf **GPT-5.4 mini / GPT-4o mini**, die zu vergleichsweisen kompakten und kosteneffizienten Sprachmodellen zählen. Bei komplexeren Datenbankschemata oder anspruchsvolleren SQL-Strukturen kann die Generierung dadurch teilweise an Stabilität verlieren.
 
 **Mögliche Erweiterung:**  
 Eine mögliche Weiterentwicklung besteht darin, die bestehende Systemarchitektur auch mit **leistungsfähigeren oder kontextstärkeren Sprachmodellen** zu evaluieren. Dadurch ließe sich untersuchen, inwieweit höhere Modellkapazität die SQL-Generierung bei komplexeren Datenstrukturen verbessert und wie sich dies auf die implementierten RAG-Mechanismen auswirkt.
 """,
 """
 **Limitation:**  
-The current implementation is based on **GPT-4o mini**, a relatively compact and cost-efficient language model. As a result, generation may become less reliable when dealing with more complex database schemas or demanding SQL structures.
+The current implementation is based on **GPT-5.4 mini / GPT-4o mini**, which are relatively compact and cost-efficient language models. As a result, generation may become less reliable when dealing with more complex database schemas or demanding SQL structures.
 
 **Potential Extension:**  
 One possible direction is to evaluate the existing system architecture using **more capable language models or models with larger context windows**. This would help determine to what extent greater model capacity improves SQL generation for complex data structures and how it affects the implemented RAG mechanisms.
@@ -1092,7 +1092,7 @@ ORDER BY
                     c1,c2,c3 = st.columns(3)
                     with c1:
                         st.markdown("""
-                                    ###### Nummeric Column  
+                                    ###### Numeric Column  
                                     "total_generation_capacity_mw"
                                     """) 
                     with c2:
@@ -1265,7 +1265,7 @@ ORDER BY
                     c1,c2,c3 = st.columns(3)
                     with c1:
                         st.markdown("""
-                                    ###### Nummeric Column  
+                                    ###### Numeric Column  
                                     "yoy_growth_mwh"
                                     """) 
                     with c2:
@@ -1425,7 +1425,7 @@ ORDER BY month;
                     c1,c2,c3 = st.columns(3)
                     with c1:
                         st.markdown("""
-                                    ###### Nummeric Column  
+                                    ###### Numeric Column  
                                     "month"
                                     """) 
                     with c2:
