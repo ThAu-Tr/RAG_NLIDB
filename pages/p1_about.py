@@ -855,7 +855,7 @@ SQL generation is based on table and column structures but does not explicitly c
     st.markdown(tr(
 """
 **Limitation:**  
-Die aktuelle Implementierung basiert auf **GPT-5.4 mini / GPT-4o mini**, die zu vergleichsweisen kompakten und kosteneffizienten Sprachmodellen zählen. Bei komplexeren Datenbankschemata oder anspruchsvolleren SQL-Strukturen kann die Generierung dadurch teilweise an Stabilität verlieren.
+Die aktuelle Implementierung basiert auf **GPT-5.4 mini / GPT-4o mini**, die zu vergleichsweise kompakten und kosteneffizienten Sprachmodellen zählen. Bei komplexeren Datenbankschemata oder anspruchsvolleren SQL-Strukturen kann die Generierung dadurch teilweise an Stabilität verlieren.
 
 **Mögliche Erweiterung:**  
 Eine mögliche Weiterentwicklung besteht darin, die bestehende Systemarchitektur auch mit **leistungsfähigeren oder kontextstärkeren Sprachmodellen** zu evaluieren. Dadurch ließe sich untersuchen, inwieweit höhere Modellkapazität die SQL-Generierung bei komplexeren Datenstrukturen verbessert und wie sich dies auf die implementierten RAG-Mechanismen auswirkt.
